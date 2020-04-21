@@ -2,6 +2,24 @@
 
 Some help to frequent problems that may arise.
 
+## How to use a newer gcc version in the tests
+
+The tests use the default gcc available on the current platform (as it's a good way to ensure compatibility with common build systems), but you can override it to use another version.
+Currently, ubuntu-latest seems to support at least gcc-9.
+If you want to use that, you can change your action accordingly.
+
+```yaml
+    - name: configure
+      run: CXX=g++-9 cmake -Htest -Bbuild -DENABLE_TEST_COVERAGE=1
+```
+
+Be sure to also use the correct version of gcov.
+
+```yaml
+    - name: collect code coverage
+      run: bash <(curl -s https://codecov.io/bash) -x gcov-9 || echo "Codecov did not collect coverage reports"
+```
+
 ## How to create a header-only library
 
 The library type has to be changed to an interface library and all operations on the library must have `INTERFACE` scope.
